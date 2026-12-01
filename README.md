@@ -65,15 +65,23 @@ Skapa `src/types.ts` med typen för ett pass. Vilka typer av pass finns? Gör de
 Byt namn på en fil i taget från `.js` till `.ts`, och rätta felen innan du tar nästa. Börja med filen som inte importerar något av de andra:
 
 1. `workouts.js` → `workouts.ts`. Typa parametrarna och returvärdena. Här sitter två av buggarna.
-2. `storage.js` → `storage.ts`. Vad ger `JSON.parse`? Låt det bli `unknown` och skriv en type guard, som i går.
+2. `storage.js` → `storage.ts`. Hovra över `JSON.parse`. Den ger `any`, så skriv `as Workout[]` på resultatet tills vidare. `as` säger till TypeScript att lita på dig, men kontrollerar ingenting. Vad det betyder ser du i steg 8.
 3. `render.js` → `render.ts`.
-4. `main.js` → `main.ts`. Ändra också `<script>` i `index.html`. Här måste du hantera att `querySelector` kan ge `null`, och att `FormData` ger strängar.
+4. `main.js` → `main.ts`. Ändra också `<script>` i `index.html`. Här måste du hantera att `querySelector` kan ge `null`, och att `FormData` ger strängar. För värdet från `<select>` räcker `as WorkoutType` i dag.
 
 Importerna ska ha `.ts` på slutet: `import { typeLabel } from './workouts.ts'`.
 
 ## Steg 5: Fall som saknas
 
-Gör `typeLabel` till en `switch` med `assertNever` i `default`. Vad säger TypeScript innan du har lagt till yoga?
+Gör `typeLabel` till en `switch`, med ett `case` per typ av pass. Klistra in den här funktionen och anropa den i `default`:
+
+```ts
+const assertNever = (value: never): never => {
+  throw new Error(`Ohanterat fall: ${JSON.stringify(value)}`);
+};
+```
+
+`never` är typen för något som inte kan finnas. Har du hanterat alla typer av pass kan `type` aldrig hamna i `default`, och då går anropet igenom. Vad säger TypeScript innan du har lagt till yoga? Vi går igenom `assertNever` ordentligt nästa vecka.
 
 ## Steg 6: Ta bort JavaScript-stödet
 
@@ -89,7 +97,13 @@ npm install -D typescript-eslint
 
 ## Steg 8: Gör om steg 0
 
-Fungerar allt nu? Prova också att ändra i `localStorage` för hand i DevTools (Application → Local Storage) och ladda om.
+Fungerar allt nu? Prova också att ändra i `localStorage` för hand i DevTools (Application → Local Storage), till exempel `"minutes": "lång"`, och ladda om. Vad händer?
+
+Det här felet hittar TypeScript inte, eftersom `as` bara är ett löfte. Nästa vecka gör vi en riktig kontroll med `unknown` och en egen type guard.
+
+## Extra: en riktig kontroll
+
+Byt `as Workout[]` mot `unknown` och skriv en funktion `isWorkout(value: unknown): value is Workout` som kontrollerar alla fält. Använd den med `data.filter(isWorkout)`. Läs om [type predicates i handboken](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates).
 
 ## Efter workshoppen
 
