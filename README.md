@@ -48,10 +48,20 @@ Skapa `tsconfig.json`. Utgå från den som `npm create vite@latest -- --template
 }
 ```
 
+Lägg till ett script i `package.json` så att du kan köra typkontrollen:
+
+```json
+"scripts": {
+  "typecheck": "tsc"
+}
+```
+
+Behåll de scripts som redan finns och lägg bara till raden.
+
 ## Steg 2: Låt TypeScript läsa din JavaScript
 
 ```bash
-npx tsc
+npm run typecheck
 ```
 
 Du får runt 35 fel, utan att ha ändrat en rad kod. De flesta är `Parameter 'workouts' implicitly has an 'any' type`. Leta upp felet i `render.js` som säger `Object is possibly 'undefined'`. Vilken av buggarna från steg 0 är det?
@@ -85,7 +95,13 @@ const assertNever = (value: never): never => {
 
 ## Steg 6: Ta bort JavaScript-stödet
 
-Ta bort `allowJs` och `checkJs` ur `tsconfig.json`, och ändra `build` i `package.json` till `tsc && vite build`. Kör `npm run build`.
+Ta bort `allowJs` och `checkJs` ur `tsconfig.json`. Ändra sedan `build` i `package.json`, så att bygget stoppas om det finns typfel:
+
+```json
+"build": "tsc && vite build"
+```
+
+Kör `npm run build`.
 
 ## Steg 7: ESLint för TypeScript
 
@@ -94,6 +110,26 @@ npm install -D typescript-eslint
 ```
 
 Ändra `eslint.config.js` så att den använder `tseslint.configs.recommended`, och kör `npm run lint`.
+
+Ändra till sist `check` i `package.json`, så att den kör både TypeScript och ESLint:
+
+```json
+"check": "tsc && eslint ."
+```
+
+Kör `npm run check`. Nu ska scripten se ut så här:
+
+```json
+"scripts": {
+  "dev": "vite",
+  "build": "tsc && vite build",
+  "preview": "vite preview",
+  "lint": "eslint .",
+  "format": "prettier --write .",
+  "typecheck": "tsc",
+  "check": "tsc && eslint ."
+}
+```
 
 ## Steg 8: Gör om steg 0
 
