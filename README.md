@@ -105,6 +105,8 @@ Kör `npm run build`.
 
 ## Steg 7: ESLint för TypeScript
 
+ESLint finns redan, men kan bara läsa JavaScript. Nu när alla filer är `.ts` lägger vi till stödet för TypeScript.
+
 ```bash
 npm install -D typescript-eslint
 ```
