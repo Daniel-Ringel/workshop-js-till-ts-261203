@@ -64,7 +64,7 @@ Behåll de scripts som redan finns och lägg bara till raden.
 npm run typecheck
 ```
 
-Du får runt 35 fel, utan att ha ändrat en rad kod. De flesta är `Parameter 'workouts' implicitly has an 'any' type`. Leta upp felet i `render.js` som säger `Object is possibly 'undefined'`. Kan du se någon av buggarna från steg 0 som du kan koppla till felet?
+Du får runt 35 fel, utan att ha ändrat en rad kod. De flesta är `Parameter 'workouts' implicitly has an 'any' type`. Gå igenom felen. Kan du koppla något av dem till buggarna du skrev ner i steg 0?
 
 ## Steg 3: Skriv dina typer
 
