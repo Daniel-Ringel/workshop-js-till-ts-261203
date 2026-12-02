@@ -75,7 +75,7 @@ Skapa `src/types.ts` med typen för ett pass. Vilka typer av pass finns? Gör de
 Byt namn på en fil i taget från `.js` till `.ts`, och rätta felen innan du tar nästa. Börja med filen som inte importerar något av de andra:
 
 1. `workouts.js` → `workouts.ts`. Typa parametrarna och returvärdena. Här sitter två av buggarna.
-2. `storage.js` → `storage.ts`. Hovra över `JSON.parse`. Den ger `any`, så skriv `as Workout[]` på resultatet tills vidare. `as` säger till TypeScript att lita på dig, men kontrollerar ingenting. Vad det betyder ser du i steg 8.
+2. `storage.js` → `storage.ts`. Typa parametern och returvärdet.
 3. `render.js` → `render.ts`.
 4. `main.js` → `main.ts`. Ändra också `<script>` i `index.html`. Här måste du hantera att `querySelector` kan ge `null`, och att `FormData` ger strängar. För värdet från `<select>` räcker `as WorkoutType` i dag.
 
@@ -135,13 +135,7 @@ Kör `npm run check`. Nu ska scripten se ut så här:
 
 ## Steg 8: Gör om steg 0
 
-Fungerar allt nu? Prova också att ändra i `localStorage` för hand i DevTools (Application → Local Storage), till exempel `"minutes": "lång"`, och ladda om. Vad händer?
-
-Det här felet hittar TypeScript inte, eftersom `as` bara är ett löfte. Nästa vecka gör vi en riktig kontroll med `unknown` och en egen type guard.
-
-## Extra: en riktig kontroll
-
-Byt `as Workout[]` mot `unknown` och skriv en funktion `isWorkout(value: unknown): value is Workout` som kontrollerar alla fält. Använd den med `data.filter(isWorkout)`. Läs om [type predicates i handboken](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates).
+Fungerar allt nu? Är alla buggar du skrev ner borta?
 
 ## Efter workshoppen
 
