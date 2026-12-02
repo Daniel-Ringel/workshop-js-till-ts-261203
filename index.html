@@ -12,7 +12,7 @@
       <form id="workout-form">
         <label>
           Typ
-          <select name="type">
+          <select id="type" name="type">
             <option value="run">Löpning</option>
             <option value="strength">Styrka</option>
             <option value="yoga">Yoga</option>
@@ -20,11 +20,11 @@
         </label>
         <label>
           Minuter
-          <input name="minutes" type="number" min="1" required />
+          <input id="minutes" name="minutes" type="number" min="1" required />
         </label>
         <label>
           Datum
-          <input name="date" type="date" required />
+          <input id="date" name="date" type="date" required />
         </label>
         <button type="submit">Lägg till</button>
       </form>

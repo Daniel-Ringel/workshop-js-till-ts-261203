@@ -12,6 +12,9 @@ import { loadWorkouts, saveWorkouts } from './storage.js';
 import { renderSummary, renderWorkout } from './render.js';
 
 const form = document.querySelector('#workout-form');
+const typeInput = document.querySelector('#type');
+const minutesInput = document.querySelector('#minutes');
+const dateInput = document.querySelector('#date');
 const filter = document.querySelector('#filter');
 const list = document.querySelector('#workout-list');
 const summary = document.querySelector('#summary');
@@ -32,8 +35,7 @@ const remove = (id) => {
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  const data = new FormData(form);
-  const workout = createWorkout(data.get('type'), data.get('minutes'), data.get('date'));
+  const workout = createWorkout(typeInput.value, minutesInput.value, dateInput.value);
   workouts = addWorkout(workouts, workout);
   form.reset();
   update();
