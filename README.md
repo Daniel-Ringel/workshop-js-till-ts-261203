@@ -75,9 +75,8 @@ Skapa `src/types.ts` med typen för ett pass. Vilka typer av pass finns? Gör de
 Byt namn på en fil i taget från `.js` till `.ts`, och rätta felen innan du tar nästa. Börja med filen som inte importerar något av de andra:
 
 1. `workouts.js` → `workouts.ts`. Typa parametrarna och returvärdena. Här sitter två av buggarna.
-2. `storage.js` → `storage.ts`. Typa parametern och returvärdet.
-3. `render.js` → `render.ts`.
-4. `main.js` → `main.ts`. Ändra också `<script>` i `index.html`. Här måste du hantera att `querySelector` kan ge `null`, och att `.value` alltid är en sträng, även i ett `<input type="number">`. För värdet från `<select>` räcker `as WorkoutType` i dag.
+2. `render.js` → `render.ts`.
+3. `main.js` → `main.ts`. Ändra också `<script>` i `index.html`. Här måste du hantera att `querySelector` kan ge `null`, och att `.value` alltid är en sträng, även i ett `<input type="number">`. För värdet från `<select>` räcker `as WorkoutType` i dag.
 
 Importerna ska ha `.ts` på slutet: `import { typeLabel } from './workouts.ts'`.
 

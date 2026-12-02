@@ -8,7 +8,6 @@ import {
   removeWorkout,
   totalMinutes,
 } from './workouts.js';
-import { loadWorkouts, saveWorkouts } from './storage.js';
 import { renderSummary, renderWorkout } from './render.js';
 
 const form = document.querySelector('#workout-form');
@@ -19,10 +18,9 @@ const filter = document.querySelector('#filter');
 const list = document.querySelector('#workout-list');
 const summary = document.querySelector('#summary');
 
-let workouts = loadWorkouts();
+let workouts = [];
 
 const update = () => {
-  saveWorkouts(workouts);
   const visible = filterByType(workouts, filter.value);
   list.replaceChildren(...visible.map((workout) => renderWorkout(workout, remove)));
   renderSummary(summary, totalMinutes(visible), longestWorkout(visible));

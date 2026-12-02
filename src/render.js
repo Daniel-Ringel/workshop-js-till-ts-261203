@@ -1,4 +1,4 @@
-// Skapar elementen. Vet ingenting om localStorage.
+// Skapar elementen.
 import { typeLabel } from './workouts.js';
 
 export const renderWorkout = (workout, onRemove) => {
