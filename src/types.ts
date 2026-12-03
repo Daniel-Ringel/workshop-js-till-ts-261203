@@ -7,4 +7,4 @@ export type Workout = {
   date: string; // ÅÅ-MM-DD
 }
 
-export type WorkoutType = 'running' | 'yoga' | 'strength';
+export type WorkoutType = 'run' | 'yoga' | 'strength';

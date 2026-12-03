@@ -26,7 +26,7 @@ export const longestWorkout = (workouts: Workout[]): Workout =>
 
 export const typeLabel = (type: WorkoutType) => {
   switch (type) {
-    case 'running':
+    case 'run':
       return 'Löpning';
     case 'yoga':
       return 'Yoga';
